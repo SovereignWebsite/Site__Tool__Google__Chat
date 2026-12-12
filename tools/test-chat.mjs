@@ -37,3 +37,15 @@ console.log('chat tests passed');
   assert.equal(opened.length, 0); assert.ok(![...ss.values()].some((v) => String(v).includes('SECRET')));
   console.log('chat memory-only: ok');
 }
+
+// Moved from Drive's tools/test-api-security.mjs (security.b, 25 Nov 2026): namespacing and the relay's scopes.
+{
+  const { RELAY_SCOPES } = await import(`../site/api/v${ma}/v${ma}.${mi}/v${ver}/chat.mjs`);
+  const mk = (opts = {}) => { const ss = new Map(); const loc = { origin: 'https://x.example', pathname: '/cb/', search: '', hash: '', assign(u) { loc.went = u; } };
+    const env = { indexedDB: undefined, crypto: globalThis.crypto, location: loc, history: { replaceState() {} }, sessionStorage: { getItem: (k) => ss.get(k) ?? null, setItem: (k, v) => ss.set(k, v), removeItem: (k) => ss.delete(k) }, fetch: async () => ({ ok: true, status: 200, json: async () => ({}) }) };
+    return { d: createChat({ clientId: 'cid', env, ...opts }), loc, ss }; };
+  const b = mk(); b.d.signIn(); assert.deepEqual([...b.ss.keys()], ['sw-chat-state']);
+  assert.deepEqual(RELAY_SCOPES.map((s) => s.split('/').pop()).sort(), ['chat.messages.create', 'chat.spaces.readonly']);
+  const m = mk({ scope: RELAY_SCOPES }); m.d.signIn(); assert.ok(!new URL(m.loc.went).searchParams.get('scope').includes('messages.readonly'));
+  console.log('chat namespacing and relay scopes: ok');
+}
