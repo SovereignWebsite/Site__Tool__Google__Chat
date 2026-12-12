@@ -1,0 +1,23 @@
+{
+ "version": "v0.2.0",
+ "files": [
+  {
+   "path": "chat.mjs",
+   "size": 9340,
+   "sha256": "8968cc43ab1e6549fbcc9e17250955c4182a5f59d082e76d3ea666a40cc02ad2",
+   "integrity": "sha384-Wo/i8RCCfnV30/i6zXNkO1d6ZUFrpCi88y+nLZATtudxsViolfeTrlinJMo3fsx8"
+  },
+  {
+   "path": "notes/release.md",
+   "size": 892,
+   "sha256": "7a2c84bce975c50359a8b5cd18cfc4483c8d84d3ca8e7f59e9833fc3fabf7c29",
+   "integrity": "sha384-h9zfh0vBwEOPO8EZFhWIR0sFXHkHIVBBgOalN6YtZDndBhx1ZNVXK2Tfa9RHvByU"
+  },
+  {
+   "path": "notes/security.md",
+   "size": 1011,
+   "sha256": "7670adfdf3774b26e138319f2ffec50f1a92fd36a8ad2d6042f85d797bb217ca",
+   "integrity": "sha384-frIVDO12WFVkFrYWx/SPRZrJA6gWzwpm/g4CgKMaZ1zMZYD0aTq2PG0GkIYyRzfJ"
+  }
+ ]
+}

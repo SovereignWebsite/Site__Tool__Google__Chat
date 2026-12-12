@@ -13,6 +13,7 @@ grep -q "SWS_OWN_SITE: '1'" "$wf" && export SWS_OWN_SITE=1
 step() { printf '\n== %s\n' "$1"; }
 step "lane card values"; node tools/no-lane-secrets.mjs
 step "api versions";   node tools/api-release.mjs --check
+# test-lane.mjs is manual: it needs the owners' lane.entry/2 vectors, which hold throwaway keys and so stay out of this repository (fetch line at the top of that file).
 step "api and relay tests"; for x in chat relay laneclient opener relaykeys; do node tools/test-$x.mjs; done
 step build;            node .github/ci/build.mjs
 step "link previews";  node .github/ci/share-check.mjs _site
