@@ -22,7 +22,7 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isD
 const manifestOf = (v) => { const dir = root + rel(v).replace(/chat\.mjs$/, ''); return { version: 'v' + v, files: walk(dir.slice(0, -1)).filter((f) => !f.endsWith('/manifest.json')).sort().map((f) => { const b = readFileSync(f); return { path: f.slice(dir.length), size: b.length, sha256: createHash('sha256').update(b).digest('hex'), integrity: 'sha384-' + createHash('sha384').update(b).digest('base64') }; }) }; };
 for (const v of vs) {
   const mf = root + rel(v).replace(/chat\.mjs$/, 'manifest.json'), now = manifestOf(v);
-  if (existsSync(mf)) { if (JSON.stringify(JSON.parse(readFileSync(mf, 'utf8')).files) !== JSON.stringify(now.files)) { console.error(`v${v}: published files changed (manifest no longer matches)`); bad++; } }
+  if (existsSync(mf)) { if (readFileSync(mf, 'utf8') !== JSON.stringify(now, null, 1) + '\n') { console.error(`v${v}: manifest.json differs from the one recomputed (a published file moved, or the manifest holds anything else)`); bad++; } } // whole file, so nothing can hide in it (semgrep CH-1)
   else if (check) { console.error(`v${v}: no manifest.json`); bad++; }
   else writeFileSync(mf, JSON.stringify(now, null, 1) + '\n');
 }
