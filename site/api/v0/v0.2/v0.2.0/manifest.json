@@ -9,9 +9,9 @@
   },
   {
    "path": "notes/release.md",
-   "size": 892,
-   "sha256": "7a2c84bce975c50359a8b5cd18cfc4483c8d84d3ca8e7f59e9833fc3fabf7c29",
-   "integrity": "sha384-h9zfh0vBwEOPO8EZFhWIR0sFXHkHIVBBgOalN6YtZDndBhx1ZNVXK2Tfa9RHvByU"
+   "size": 1059,
+   "sha256": "0577da192d98cb64bfe1fb25b0465feb499a27ecb62471c99346ff7f81b197c7",
+   "integrity": "sha384-GgkSsxMcuzEdfm8LJNV3d4GUfekOjwYY3aBUbgCsSNeRkjJ+Dza+DKlGK9BecOh+"
   },
   {
    "path": "notes/security.md",
