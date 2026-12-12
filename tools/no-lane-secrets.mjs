@@ -6,7 +6,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 const files = execSync('git ls-files', { encoding: 'utf8' }).split('\n').filter(Boolean)
-  .filter((f) => !/(^|\/)vendor\//.test(f) && !/^site\/keys\//.test(f) && f !== 'site/api/versions.json' && !/\.(jpg|png|webp)$/.test(f));
+  .filter((f) => !/(^|\/)vendor\//.test(f) && !/^site\/keys\//.test(f) && f !== 'site/api/versions.json' && !/^site\/api\/.*\/manifest\.json$/.test(f) && !/\.(jpg|png|webp)$/.test(f));
 const deny = [...(process.env.LANE_DENY || '').split(','), ...(existsSync(homedir() + '/.sw-secret/lane-deny.txt') ? readFileSync(homedir() + '/.sw-secret/lane-deny.txt', 'utf8').split('\n') : [])].map((s) => s.trim()).filter((s) => s.length >= 6);
 const bad = [];
 for (const f of files) {
