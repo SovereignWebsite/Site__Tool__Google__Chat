@@ -1,0 +1,11 @@
+{
+  "latest": "0.2.0",
+  "latest_path": "/api/latest/chat.mjs",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "path": "/api/v0/v0.2/v0.2.0/chat.mjs",
+      "sri": "sha384-Wo/i8RCCfnV30/i6zXNkO1d6ZUFrpCi88y+nLZATtudxsViolfeTrlinJMo3fsx8"
+    }
+  ]
+}
